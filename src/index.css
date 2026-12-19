@@ -1,0 +1,15 @@
+@import "tailwindcss";
+@import "tailwindcss";
+@plugin './hero.ts';
+/* Note: You may need to change the path to fit your project structure */
+@source '../node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}';
+@custom-variant dark (&:is(.dark *));
+
+@theme {
+  --color-primary: #3971FF;
+}
+@layer components{
+  .active{
+    @apply text-primary font-bold bg-gray-200 border-1 border-primary
+  }
+}
