@@ -109,10 +109,3 @@ npm run dev
 | `npm run build` | Type-check (`tsc -b`) and build production bundle (`vite build`) |
 | `npm run lint` | Run ESLint across the repository |
 | `npm run preview` | Preview the built production bundle locally |
-
----
-
-## Current Scope & Next Engineering Milestones
-
-- **Implemented End-to-End:** Auth flows (Sign Up, Sign In, Sign Out, `401` session cleanup), Feed & Profile post listing, Post Create/Edit/Delete (text + image `FormData`), Post Details view, Comment Create/Edit/Delete, and Password Update.
-- **Planned / UI Stubs Ready for Wiring:** Post Like, Bookmark, and Share action handlers in `PostCard.tsx`, Profile photo upload trigger in `Profile.tsx`, and wiring the `urlToFile` (`Blob` -> `File`) helper for image re-upload workflows.
