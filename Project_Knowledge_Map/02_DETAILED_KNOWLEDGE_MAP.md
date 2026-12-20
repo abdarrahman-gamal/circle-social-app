@@ -1,923 +1,938 @@
-# Detailed Technical Knowledge Map — `circle`
+# Circle — Detailed Technical Knowledge Map
 
-**Status Legend:** `[USED]` Verified in codebase | `[RELATED]` Closely tied to used APIs | `[CONTEXT]` Essential background | `[EXTENDED]` Broader official technology surface | `[INFERRED]` Derived from code patterns
-
-**Installed Stack Snapshot:** `react@19.3.1`, `react-dom@19.3.1`, `react-router-dom@7.18.6`, `react-hook-form@7.92.0`, `@hookform/resolvers@7.0.9`, `zod@4.6.7`, `axios@1.21.1`, `@heroui/react@2.8.10`, `framer-motion@14.14.0`, `tailwindcss@4.3.5`, `@tailwindcss/vite@4.3.5`, `typescript@6.0.3`, `vite@8.3.8`, `eslint@10.15.0`
+> Classification Scope: Level 1 Direct Usage (`[USED]`) only. All items, APIs, syntax patterns, architectures, and integrations are verified from the project source and configuration files.
 
 ---
 
-## 1. JavaScript & ECMAScript (`ES2023`)
+## 1. JavaScript & TypeScript `[USED]`
 
-### 1.1 Variables & Bindings
+### 1.1 ES Modules (`"type": "module"`)
 
-- **Immutable Binding (`const`)** `[USED]`
+- **Default Import**
   ```ts
-  const navigate = useNavigate()
+  import axios from "axios";
   ```
-- **Mutable Binding (`let`)** `[EXTENDED]`
+- **Named Import**
   ```ts
-  let retryCount = 0
+  import { useContext, useEffect, useState } from "react";
   ```
-- **Block Scope** `[CONTEXT]`
+- **Namespace Import**
   ```ts
-  { const token = localStorage.getItem("token") }
+  import * as zod from "zod";
   ```
-- **Lexical Scope & Closures** `[USED]`
+- **Type-Only Import Declaration** (`verbatimModuleSyntax`)
   ```ts
-  function Signin() {
-    const navigate = useNavigate()
-    function handelSighnIn(data: SignInData) { navigate("/") }
-  }
+  import type { User } from "../interfaces/user";
   ```
-
-### 1.2 Data Types & Primitives
-
-- **Primitive Types (`string`, `number`, `boolean`, `undefined`, `null`, `symbol`, `bigint`)** `[CONTEXT]`
+- **Inline Type-Only Import Specifier**
   ```ts
-  const isLoading = false
+  import { createContext, type Dispatch, type ReactNode, type SetStateAction } from "react";
   ```
-- **Boolean Coercion (`!!` Double Negation)** `[USED]`
+- **Side-Effect Stylesheet Import**
   ```ts
-  isInvalid={!!errors.email?.message}
+  import "./index.css";
   ```
-- **Truthy & Falsy Evaluation (Ternary Conditional)** `[USED]`
+- **Static Asset Import** (Vite bundler resolution)
   ```ts
-  return localStorage.getItem("token") ? children : <Navigate to={"/auth/signin"} />
+  import Backgruond from "../assets/Backgruond img.png";
   ```
-- **Strict Equality (`===` / `!==`)** `[USED]`
+- **Explicit `.tsx` Extension Import** (`allowImportingTsExtensions`)
   ```ts
-  data.password === data.rePassword
+  import App from "./App.tsx";
   ```
-
-### 1.3 Objects, Arrays & Operators
-
-- **Object Literals & Shorthand** `[USED]`
-  ```ts
-  addToast({ title: "success", description: re.data.message, color: "success" })
-  ```
-- **Array Literals** `[USED]`
-  ```ts
-  path: ["rePassword"]
-  ```
-- **Object Destructuring & Nested Destructuring** `[USED]`
-  ```ts
-  const { handleSubmit, register, formState: { errors } } = useForm()
-  ```
-- **Array Destructuring** `[USED]`
-  ```ts
-  const [isLoading, setIsLoading] = useState(false)
-  ```
-- **Spread Syntax (Object & JSX Props Spreading)** `[USED]`
-  ```tsx
-  <Input {...register("email")} />
-  ```
-- **Rest Parameters** `[EXTENDED]`
-  ```ts
-  function collect(first: string, ...rest: string[]) { return rest }
-  ```
-- **Optional Chaining (`?.`)** `[USED]`
-  ```ts
-  errors.email?.message
-  ```
-- **Nullish Coalescing (`??`)** `[EXTENDED]`
-  ```ts
-  const msg = errors.email?.message ?? "Invalid email"
-  ```
-- **Logical Operators (`&&`, `||`, `!`)** `[USED]`
-  ```ts
-  if (!dateOfBirth) return false
-  ```
-
-### 1.4 Functions & ES Modules
-
-- **Function Declarations** `[USED]`
-  ```ts
-  export function isAtLeast18(dateOfBirth: string) { return true }
-  ```
-- **Arrow Functions & Implicit Return** `[USED]`
-  ```ts
-  .refine((date) => isAtLeast18(date), { message: "You must be at least 18 years old" })
-  ```
-- **Callback Functions** `[USED]`
-  ```ts
-  useEffect(() => { return () => closeAll() }, [])
-  ```
-- **Default Export** `[USED]`
+- **Default Export**
   ```ts
   export default function App() {}
   ```
-- **Named Export** `[USED]`
+- **Named Export**
   ```ts
-  export const signInSchema = zod.object({})
-  ```
-- **Named Import** `[USED]`
-  ```ts
-  import { useForm } from "react-hook-form"
-  ```
-- **Default Import** `[USED]`
-  ```ts
-  import axios from "axios"
-  ```
-- **Namespace Import (`import * as`)** `[USED]`
-  ```ts
-  import * as zod from "zod"
-  ```
-- **Side-Effect Import** `[USED]`
-  ```ts
-  import "./index.css"
-  ```
-- **Dynamic Import (`import()`)** `[EXTENDED]`
-  ```ts
-  const Feeds = lazy(() => import("../pages/Feeds"))
+  export const router = createBrowserRouter([...]);
   ```
 
-### 1.5 Asynchronous JavaScript
+### 1.2 Variables, Functions & Scope
 
-- **Promises & Chaining (`.then()`, `.catch()`, `.finally()`)** `[USED]`
+- **Immutable Block-Scoped Constants (`const`)**
   ```ts
-  axios.post(url, data).then(onOk).catch(onErr).finally(onDone)
+  const [isLoading, setIsLoading] = useState(false);
   ```
-- **Promise States (`pending`, `fulfilled`, `rejected`)** `[CONTEXT]`
-- **Promise Combinators (`Promise.all`, `Promise.allSettled`, `Promise.race`, `Promise.any`)** `[EXTENDED]`
+- **Function Declaration**
   ```ts
-  await Promise.all([fetchProfile(), fetchFeeds()])
+  function isValidUser() {}
   ```
-- **`async` / `await` & `try` / `catch` / `finally`** `[EXTENDED]`
+- **Arrow Function Expression**
   ```ts
-  try { await axios.post(url, data) } catch (err) {} finally { setIsLoading(false) }
+  useEffect(() => () => closeAll(), []);
   ```
-- **Event Loop, Call Stack & Microtask Queue** `[CONTEXT]`
-
-### 1.6 JavaScript `Date` API
-
-- **Date Constructor (`new Date()`)** `[USED]`
+- **Implicit Expression Return in Arrow Function**
   ```ts
-  const birthDate: Date = new Date(dateOfBirth)
+  .refine((date) => isAtLeast18(date), { message: "You must be at least 18 years old" })
   ```
-- **Date Constructor Overload (Year, MonthIndex, Day)** `[USED]`
+- **Parameter Destructuring**
   ```ts
-  new Date(birthDate.getFullYear() + 18, birthDate.getMonth(), birthDate.getDate())
+  export default function ProtectedRoutes({ children }: protectedRoutesProps) {}
   ```
-- **Getter Methods (`.getFullYear()`, `.getMonth()`, `.getDate()`)** `[USED]`
+- **Default Parameter Values**
   ```ts
-  birthDate.getMonth() // 0-indexed (0 = January)
+  export default function CommentCard({ mine = false }: CommentCardProps) {}
   ```
-- **Relational Comparison (`>=`)** `[USED]`
+- **Optional Function Parameters**
   ```ts
-  new Date() >= eighteenthBirthday
-  ```
-- **Invalid Date Check (`Number.isNaN(date.getTime())`)** `[RELATED]`
-  ```ts
-  if (Number.isNaN(birthDate.getTime())) return false
-  ```
-- **ISO & Timestamp Methods (`.toISOString()`, `.getTime()`, `Date.now()`, `Date.parse()`)** `[EXTENDED]`
-  ```ts
-  new Date().toISOString()
-  ```
-- **`Intl.DateTimeFormat`** `[EXTENDED]`
-  ```ts
-  new Intl.DateTimeFormat("en-US").format(birthDate)
+  async createPost(text?: string, file?: File | null) {}
   ```
 
----
+### 1.3 Classes & Method Binding
 
-## 2. TypeScript (`~6.0.3`)
-
-### 2.1 Type Annotations & Primitives
-
-- **Parameter & Variable Type Annotations** `[USED]`
+- **Class Declaration & Instance Property**
   ```ts
-  const birthDate: Date = new Date(dateOfBirth)
+  class PostServices {
+    domain = "https://route-posts.routemisr.com";
+  }
   ```
-- **Non-Null Assertion Operator (`!`)** `[USED]`
+- **Async Class Method**
   ```ts
-  document.getElementById("root")!
+  async getPosts(): Promise<PostsApiResponse> {
+    return (await axios.get<PostsApiResponse>(this.domain + "/posts")).data;
+  }
   ```
-- **Type Inference** `[USED]`
+- **Singleton Instance Export**
   ```ts
-  const [isLoading, setIsLoading] = useState(false) // boolean
+  const PostService = new PostServices();
+  export default PostService;
   ```
-- **`type` Aliases** `[USED]`
-  ```ts
-  type protectedRoutesProps = { children: ReactNode }
-  ```
-- **`interface` Declarations** `[EXTENDED]`
-  ```ts
-  interface User { id: string; email: string }
-  ```
-- **Type-Only Imports (`import type`)** `[USED]`
-  ```ts
-  import type { ReactNode } from "react"
-  ```
-
-### 2.2 Type Operators & Utility Types
-
-- **`typeof` Type Operator** `[USED]`
-  ```ts
-  type SignupFunction = Parameters<typeof handleSubmit>[0]
-  ```
-- **Indexed Access Types (`T[K]`)** `[USED]`
-  ```ts
-  Parameters<typeof handleSubmit>[0]
-  ```
-- **`Parameters<T>` Utility Type** `[USED]`
-  ```ts
-  type Handler = Parameters<typeof handleSubmit>[0]
-  ```
-- **`ReturnType<T>` Utility Type** `[EXTENDED]`
-  ```ts
-  type RouterType = ReturnType<typeof createBrowserRouter>
-  ```
-- **Common Utility Types (`Partial<T>`, `Required<T>`, `Pick<T, K>`, `Omit<T, K>`, `Record<K, V>`, `Readonly<T>`, `Awaited<T>`)** `[EXTENDED]`
-  ```ts
-  type Credentials = Pick<SignUpData, "email" | "password">
-  ```
-- **Generics (`<T>`) & Generic Constraints (`extends`)** `[RELATED]`
-  ```ts
-  useState<boolean>(false)
-  ```
-- **Union & Intersection Types (`|`, `&`)** `[EXTENDED]`
-  ```ts
-  type AuthState = "authenticated" | "guest"
-  ```
-- **Discriminated Unions & Exhaustiveness (`never`)** `[EXTENDED]`
-  ```ts
-  type Result<T> = { ok: true; data: T } | { ok: false; error: string }
-  ```
-- **Type Guards & Type Narrowing (`typeof`, `instanceof`, `in`, `is`)** `[EXTENDED]`
-  ```ts
-  if (axios.isAxiosError(err)) { err.response?.data }
-  ```
-- **`satisfies` Operator & `as const`** `[EXTENDED]`
-  ```ts
-  const ROLES = ["user", "admin"] as const
-  ```
-
-### 2.3 TypeScript Compiler & Module Semantics
-
-- **Bundler Module Resolution (`moduleResolution: "bundler"`)** `[USED]`
-- **`verbatimModuleSyntax: true` (Strict `import type` Enforcement)** `[USED]`
-- **`erasableSyntaxOnly: true` (No `enum` / Parameter Properties)** `[USED]`
-- **Strict Dead-Code Checks (`noUnusedLocals`, `noUnusedParameters`, `noFallthroughCasesInSwitch`)** `[USED]`
-- **Project References (`tsconfig.json` -> `tsconfig.app.json` + `tsconfig.node.json`)** `[USED]`
-
----
-
-## 3. Regular Expressions
-
-### 3.1 Literals & Project Patterns
-
-- **Email Pattern** `[USED]`
-  ```ts
-  /^[^\s@]+@[^\s@]+\.[^\s@]+$/
-  ```
-- **Alphabetic Name Pattern** `[USED]`
-  ```ts
-  /^[a-zA-Z\s]+$/
-  ```
-- **Case-Insensitive Enum Pattern** `[USED]`
-  ```ts
-  /^(male|female)$/i
-  ```
-- **Password Complexity Pattern (Lookaheads + Character Class)** `[USED]`
-  ```ts
-  /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/
-  ```
-
-### 3.2 Regex Syntax & Building Blocks
-
-- **Anchors (`^` Start, `$` End, `\b` Word Boundary)** `[USED]`
-  ```ts
-  /^abc$/
-  ```
-- **Character Classes & Negated Classes (`[a-z]`, `[^...]`)** `[USED]`
-  ```ts
-  /[^\s@]/
-  ```
-- **Shorthand Character Classes (`\s`, `\d`, `\w`, `\S`, `\D`, `\W`, `.`)** `[USED]`
-  ```ts
-  /\d+/
-  ```
-- **Quantifiers (`+`, `*`, `?`, `{n}`, `{n,}`, `{n,m}`, Lazy `*?`)** `[USED]`
-  ```ts
-  /[a-z]{3,50}/
-  ```
-- **Capturing Groups `(...)` & Alternation `|`** `[USED]`
-  ```ts
-  /(male|female)/
-  ```
-- **Non-Capturing Groups `(?:...)` & Named Groups `(?<name>...)`** `[EXTENDED]`
-  ```ts
-  /(?:https?:\/\/)(?<host>[^/]+)/
-  ```
-- **Positive Lookahead `(?=...)`** `[USED]`
-  ```ts
-  /(?=.*[A-Z])/
-  ```
-- **Negative Lookahead `(?!...)` & Lookbehinds `(?<=...)`, `(?<!...)`** `[EXTENDED]`
-  ```ts
-  /(?!.*[()])/
-  ```
-- **Flags (`i`, `g`, `m`, `s`, `u`, `v`)** `[USED]` / `[EXTENDED]`
-  ```ts
-  /pattern/iu
-  ```
-- **Escaping Special Metacharacters (`\.`, `\/`, `\$`)** `[USED]`
-  ```ts
-  /\./
-  ```
-- **`RegExp` & `String` Methods (`.test()`, `.exec()`, `.match()`, `.matchAll()`, `.replace()`, `.split()`)** `[EXTENDED]`
-  ```ts
-  /^[a-zA-Z\s]+$/.test("Ammar")
-  ```
-
----
-
-## 4. React (`19.3.1`) & React DOM (`19.3.1`)
-
-### 4.1 Entry Point & Root API
-
-- **`createRoot(container)` (`react-dom/client`)** `[USED]`
+- **`this` Context Preservation via `Function.prototype.bind`**
   ```tsx
-  createRoot(document.getElementById("root")!).render(<StrictMode><App /></StrictMode>)
-  ```
-- **`StrictMode` (`react`)** `[USED]`
-  ```tsx
-  <StrictMode><App /></StrictMode>
-  ```
-- **Root Methods (`root.render()`, `root.unmount()`)** `[USED]` / `[EXTENDED]`
-- **`hydrateRoot()` (`react-dom/client` SSR Hydration)** `[EXTENDED]`
-- **`createPortal(children, domNode)` (`react-dom`)** `[EXTENDED]`
-
-### 4.2 Components, JSX & Rendering
-
-- **Function Components** `[USED]`
-  ```tsx
-  export default function Feeds() { return <div>Feeds</div> }
-  ```
-- **JSX Automatic Runtime (`jsx: "react-jsx"`)** `[USED]`
-- **JSX Fragments (`<>...</>` / `<Fragment>`)** `[USED]`
-  ```tsx
-  <><Nav /><Outlet /></>
-  ```
-- **Props & `children` Prop (`ReactNode`)** `[USED]`
-  ```tsx
-  type Props = { children: ReactNode }
-  export default function ProtectedRoutes({ children }: Props) { return children }
-  ```
-- **Conditional Rendering (Ternary / Logical `&&`)** `[USED]`
-  ```tsx
-  localStorage.getItem("token") ? children : <Navigate to="/auth/signin" />
-  ```
-- **List Rendering & `key` Reconciliation** `[EXTENDED]`
-  ```tsx
-  items.map((item) => <Item key={item.id} {...item} />)
-  ```
-- **Synthetic Events & Event Handlers (`onSubmit`, `onChange`, `onClick`)** `[USED]`
-  ```tsx
-  <form onSubmit={handleSubmit(handelSighnIn)} />
+  <CommentComposer onSubmit={PostService.createComment.bind(PostService)} />
   ```
 
-### 4.3 React Hooks
+### 1.4 Data Structures & Built-in Methods
 
-- **`useState`** `[USED]`
-  - **Declaration & Tuple `[state, setState]`**
-    ```tsx
-    const [isLoading, setIsLoading] = useState(false)
-    ```
-  - **State Update & Functional Updater** `[USED]` / `[EXTENDED]`
-    ```tsx
-    setIsLoading(true)
-    setCount((prev) => prev + 1)
-    ```
-  - **Lazy Initializer** `[EXTENDED]`
-    ```tsx
-    useState(() => localStorage.getItem("token"))
-    ```
-- **`useEffect`** `[USED]`
-  - **Effect Callback & Empty Dependency Array (Mount / Unmount)** `[USED]`
-    ```tsx
-    useEffect(() => { return () => closeAll() }, [])
-    ```
-  - **Dependency Tracking** `[RELATED]`
-    ```tsx
-    useEffect(() => { fetchUser(id) }, [id])
-    ```
-  - **Cleanup Function (`setup -> cleanup -> setup` under `StrictMode`)** `[USED]` / `[CONTEXT]`
-    ```tsx
-    return () => closeAll()
-    ```
-- **Additional Core Hooks** `[EXTENDED]`
-  - **`useRef`** (Mutable Ref / DOM Ref)
-    ```tsx
-    const inputRef = useRef<HTMLInputElement>(null)
-    ```
-  - **`useContext` & `createContext`**
-    ```tsx
-    const AuthContext = createContext<AuthValue | null>(null)
-    ```
-  - **`useReducer`**
-    ```tsx
-    const [state, dispatch] = useReducer(reducer, initialState)
-    ```
-  - **`useMemo` & `useCallback`**
-    ```tsx
-    const fullName = useMemo(() => `${first} ${last}`, [first, last])
-    ```
-  - **`useId`, `useLayoutEffect`, `useImperativeHandle`, `useTransition`, `useDeferredValue`**
-    ```tsx
-    const id = useId()
-    ```
-- **React 19 Specific Features (`19.x`)** `[EXTENDED]`
-  - **`ref` as a Standard Prop (No `forwardRef` Required)**
-    ```tsx
-    function CustomInput({ ref }: { ref?: React.Ref<HTMLInputElement> }) { return <input ref={ref} /> }
-    ```
-  - **`<Context>` as Provider (`<AuthContext value={val}>`)**
-  - **`use(resource)` (Read Promise or Context Conditionally)**
-    ```tsx
-    const data = use(dataPromise)
-    ```
-  - **`useActionState`, `useFormStatus` (`react-dom`), `useOptimistic`**
-    ```tsx
-    const [state, formAction, isPending] = useActionState(actionFn, initialState)
-    ```
-  - **`Activity` (`<Activity mode="hidden">`) / `useEffectEvent`** `[EXTENDED]` (`react@19.2+` / `19.3`)
-
-### 4.4 Code Splitting & Error Boundaries
-
-- **`lazy()` & `<Suspense fallback={...}>`** `[EXTENDED]`
-  ```tsx
-  <Suspense fallback={<Spinner />}><Feeds /></Suspense>
-  ```
-- **Error Boundaries (`componentDidCatch` / `getDerivedStateFromError`)** `[EXTENDED]`
-
----
-
-## 5. React Router DOM (`7.18.6`)
-
-### 5.1 Package Architecture (`react-router-dom` v7)
-
-- **Re-export over `react-router` & `react-router/dom`** `[CONTEXT]`
+- **Object Literal & Property Shorthand**
   ```ts
-  import { createBrowserRouter, RouterProvider, Outlet, Link, Navigate, useNavigate } from "react-router-dom"
+  { password, newPassword }
+  ```
+- **Array Mapping to JSX**
+  ```tsx
+  usePostsRes?.data.posts.map((post: Post) => <PostCard key={post.id} post={post} />)
+  ```
+- **Template Literals & Conditional Interpolation**
+  ```ts
+  `What's on your mind${user ? `, ${user.name}` : ""}?`
+  ```
+- **String Concatenation**
+  ```ts
+  this.domain + "/users/" + userId + "/posts"
+  ```
+- **String Trimming & Splitting**
+  ```ts
+  const trimmedContent = content.trim();
+  toEgDate(profile.dateOfBirth).split(",")[0];
   ```
 
-### 5.2 Router Creation & Mounting
+### 1.5 Destructuring, Spread & Operators
 
-- **`createBrowserRouter(routes, opts?)`** `[USED]`
-  ```tsx
-  export const router = createBrowserRouter([
-    { path: "/", element: <ProtectedRoutes><GuestLayout /></ProtectedRoutes>, children: [...] }
-  ])
+- **Object Destructuring**
+  ```ts
+  const { user, signout } = useContext(tokenContext);
   ```
-- **`<RouterProvider router={router} />`** `[USED]`
-  ```tsx
-  <RouterProvider router={router} />
+- **Aliased Object Destructuring**
+  ```ts
+  const { user: profile } = useContext(tokenContext);
   ```
-- **Alternative Routers (`createHashRouter`, `createMemoryRouter`, `<BrowserRouter>`)** `[EXTENDED]`
-
-### 5.3 Route Object Configuration
-
-- **`path` (Absolute & Relative Segments)** `[USED]`
-  ```tsx
-  { path: "signin", element: <Signin /> }
+- **Nested Object Destructuring**
+  ```ts
+  const { handleSubmit, register, formState: { errors } } = useForm(...);
   ```
-- **`index: true` (Index Route)** `[USED]`
-  ```tsx
-  { index: true, element: <Feeds /> }
+- **Array Destructuring**
+  ```ts
+  const [content, setContent] = useState("");
   ```
-- **`element` vs `Component` Property** `[USED]` / `[EXTENDED]`
-  ```tsx
-  { path: "profile", Component: Profile }
-  ```
-- **`children` (Nested Route Tree)** `[USED]`
-- **Dynamic Segments (`:id`), Optional Segments (`:lang?`), Splat (`*`)** `[EXTENDED]`
-  ```tsx
-  { path: "/posts/:postId", element: <PostDetail /> }
-  ```
-- **Data Router Hooks/APIs (`loader`, `action`, `errorElement`, `ErrorBoundary`, `lazy`, `useLoaderData`, `useActionData`, `useNavigation`)** `[EXTENDED]`
-  ```tsx
-  { path: "/feeds", loader: feedsLoader, element: <Feeds /> }
-  ```
-
-### 5.4 Navigation & Layout Components
-
-- **`<Outlet />` (Child Route Insertion Point)** `[USED]`
-  ```tsx
-  export default function GuestLayout() { return (<><Nav /><Outlet /></>) }
-  ```
-- **`<Link to="..." />` (Declarative Client-Side Navigation)** `[USED]`
-  ```tsx
-  <Link to="/profile">Profile</Link>
-  ```
-- **`<Navigate to="..." replace? />` (Declarative Redirect)** `[USED]`
-  ```tsx
-  return <Navigate to={"/auth/signin"} />
-  ```
-- **`<NavLink>` (`isActive`, `isPending` Render Props)** `[RELATED]`
-  ```tsx
-  <NavLink to="/" className={({ isActive }) => isActive ? "font-bold" : ""}>Feeds</NavLink>
-  ```
-
-### 5.5 Routing Hooks
-
-- **`useNavigate()` (Imperative Navigation)** `[USED]`
-  ```tsx
-  const navigate = useNavigate()
-  navigate("/")
-  navigate(-1) // history back [EXTENDED]
-  ```
-- **Additional Routing Hooks (`useParams`, `useSearchParams`, `useLocation`, `useOutletContext`, `useMatch`)** `[EXTENDED]`
-  ```tsx
-  const { postId } = useParams()
-  const [searchParams, setSearchParams] = useSearchParams()
-  const location = useLocation()
-  ```
-
----
-
-## 6. React Hook Form (`7.92.0`) & `@hookform/resolvers` (`7.0.9`)
-
-### 6.1 `useForm` Configuration & Return API
-
-- **Invocation & Config** `[USED]`
-  ```tsx
-  const { handleSubmit, register, formState: { errors } } = useForm({
-    defaultValues: { name: "Ammar", email: "ammar2026@gmail.com" },
-    resolver: zodResolver(signUpSchema),
-  })
-  ```
-- **Validation Modes (`mode: "onSubmit" | "onBlur" | "onChange" | "onTouched" | "all"`, `reValidateMode`)** `[EXTENDED]`
-  ```tsx
-  useForm({ mode: "onTouched", resolver: zodResolver(signInSchema) })
-  ```
-- **Form Configuration Options (`values`, `resetOptions`, `criteriaMode`, `shouldFocusError`, `delayError`, `disabled`)** `[EXTENDED]`
-
-### 6.2 Field Registration & Submission
-
-- **`register(name, options?)`** `[USED]`
-  - Returns `{ name, ref, onChange, onBlur }`
+- **JSX Prop Spread**
   ```tsx
   <Input {...register("email")} />
   ```
-  - Native Validation Rules (`required`, `minLength`, `maxLength`, `pattern`, `validate`, `valueAsNumber`, `valueAsDate`) `[RELATED]`
-- **`handleSubmit(onValid, onInvalid?)`** `[USED]`
-  ```tsx
-  <form onSubmit={handleSubmit(handelSighnIn)}>
+- **Optional Chaining (`?.`) & Optional Call (`?.()`)**
+  ```ts
+  fileInputRef.current?.files;
+  onClose?.();
   ```
-  - `SubmitHandler<TFieldValues>` & `SubmitErrorHandler<TFieldValues>` `[RELATED]`
+- **Nullish Coalescing (`??`)**
+  ```ts
+  const comment = topComment ?? nComment;
+  ```
+- **Logical Short-Circuiting (`&&`, `||`)**
+  ```ts
+  text && formData.append("body", text);
+  if (!trimmedContent || isSubmitting) return;
+  ```
+- **Double Negation Boolean Coercion (`!!`)**
+  ```ts
+  isInvalid={!!errors.email?.message}
+  ```
+- **Conditional (Ternary) Operator (`?:`)**
   ```tsx
-  type SignupFunction = Parameters<typeof handleSubmit>[0]
+  return useTokenContext ? children : <Navigate to={"/auth/signin"} />;
+  ```
+- **Equality & Comparison Operators (`===`, `!==`, `==`, `>=`)**
+  ```ts
+  error.response.status == 401;
+  user?._id === post.user._id;
+  new Date() >= eighteenthBirthday;
+  ```
+- **Early Return Guard Clause**
+  ```ts
+  if (!text && !file) return undefined;
   ```
 
-### 6.3 `formState` & Error Handling
+### 1.6 Asynchronous Programming
 
-- **`formState.errors`** `[USED]`
+- **Promise Chaining (`.then` / `.catch` / `.finally`)**
+  ```ts
+  axios.post(url, data)
+    .then((re) => {})
+    .catch((re) => {})
+    .finally(() => setIsLoading(false));
+  ```
+- **`async` / `await` Functions**
+  ```ts
+  async function getSetPosts() {
+    const res = await PostService.getPosts();
+    setPostsRes(res);
+  }
+  ```
+- **`try` / `catch` / `finally` Error Handling**
+  ```ts
+  try {
+    setIsSubmitting(true);
+    await onSubmit(postId, trimmedContent);
+  } catch (error) {
+    console.error("Failed to create comment:", error);
+  } finally {
+    setIsSubmitting(false);
+  }
+  ```
+
+### 1.7 Regular Expressions
+
+- **Regex Literal**
+  ```ts
+  /^[a-zA-Z\s]+$/
+  ```
+- **Start and End Anchors (`^`, `$`)**
+  ```ts
+  /^[^\s@]+@[^\s@]+\.[^\s@]+$/
+  ```
+- **Character Classes & Ranges (`[a-z]`, `[A-Z]`, `[a-zA-Z]`)**
+  ```ts
+  /[a-z]/
+  ```
+- **Negated Character Class (`[^...]`)**
+  ```ts
+  /[^\s@]+/
+  ```
+- **Character Escapes & Shorthands (`\s`, `\d`, `.`)**
+  ```ts
+  /\s/
+  /\d/
+  ```
+- **One-or-More Quantifier (`+`)**
+  ```ts
+  /[A-Za-z\d@$!%*?&]+/
+  ```
+- **Grouping & Alternation (`(...)`, `|`)**
+  ```ts
+  /(male|female)/
+  ```
+- **Positive Lookahead Assertions (`(?=...)`)**
+  ```ts
+  /(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])/
+  ```
+- **Case-Insensitive Flag (`i`)**
+  ```ts
+  /^(male|female)$/i
+  ```
+- **Applied Validation Patterns**
+  - Name (letters & spaces): `/^[a-zA-Z\s]+$/`
+  - Email: `/^[^\s@]+@[^\s@]+\.[^\s@]+$/`
+  - Gender: `/^(male|female)$/i`
+  - Strong Password: `/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]+$/`
+
+### 1.8 TypeScript Type System
+
+- **Interface Declaration**
+  ```ts
+  export interface PostUser {
+    _id: string;
+    name: string;
+    username: string;
+    photo: string;
+  }
+  ```
+- **Interface Inheritance (`extends`)**
+  ```ts
+  export interface Comment extends CommentBase {
+    repliesCount: number;
+  }
+  ```
+- **Type Alias**
+  ```ts
+  export type TopComment = CommentBase;
+  ```
+- **Union & Literal Union Types**
+  ```ts
+  gender: "male" | "female";
+  sharedPost: Post | null;
+  ```
+- **Array Type Annotation (`T[]`)**
+  ```ts
+  posts: Post[];
+  likes: string[];
+  ```
+- **Optional Interface/Type Properties**
+  ```ts
+  body?: string;
+  onClose?: () => void;
+  ```
+- **Function Type Signatures**
+  ```ts
+  signout: () => void;
+  onSubmit: (postId: string, text: string) => Promise<undefined | CommentsCreatedApiResponse>;
+  ```
+- **Generic Type Arguments**
+  - Hook state & ref: `useState<User | undefined>()`, `useRef<HTMLInputElement>(null)`
+  - HTTP response typing: `axios.get<PostsApiResponse>(url)`
+  - Context typing: `createContext<{ useTokenContext: boolean; ... }>({ ... })`
+  - Promise return typing: `Promise<File>`, `Promise<void>`
+- **React Type Utilities**
+  ```ts
+  Dispatch<SetStateAction<boolean>>
+  ReactNode
+  React.ReactNode
+  ```
+- **`typeof` Type Query & `Parameters<T>` Utility Type**
+  ```ts
+  type SignupFunction = Parameters<typeof handleSubmit>[0];
+  ```
+- **Schema-to-Type Inference (`zod.infer`)**
+  ```ts
+  type SignInData = zod.infer<typeof signInSchema>;
+  ```
+- **Explicit Variable Type Annotations**
+  ```ts
+  const editFlag: boolean = user?._id === post.user._id;
+  ```
+- **Non-Null Assertion Operator (`!`)**
+  ```ts
+  document.getElementById("root")!
+  post.topComment!._id
+  ```
+
+---
+
+## 2. React & React DOM `[USED]`
+
+> Installed Versions: `react` `19.3.1`, `react-dom` `19.3.1`
+
+### 2.1 Application Mounting (`react-dom/client`)
+
+- **`createRoot` & `.render()`**
+  - Invocation & Parameters: DOM container element + root JSX element
+  ```tsx
+  createRoot(document.getElementById("root")!).render(<App />);
+  ```
+  - Note: `StrictMode` is commented out in `src/main.tsx` and inactive at runtime.
+
+### 2.2 Components & JSX
+
+- **Function Components**
+  ```tsx
+  export default function GuestLayout() {
+    return (
+      <>
+        <Nav />
+        <Outlet />
+      </>
+    );
+  }
+  ```
+- **Module-Local Presentational Helper Components** (`StatItem`, `InfoItem`, `InfoRow` in `Profile.tsx`)
+  ```tsx
+  function InfoRow({ label, value }: { label: string; value: string }) {
+    return <div>{label}: {value}</div>;
+  }
+  ```
+- **Props & `children` Composition**
+  ```tsx
+  <ProtectedRoutes><GuestLayout /></ProtectedRoutes>
+  ```
+- **JSX Fragments (`<>...</>`)**
+  ```tsx
+  return (<><Nav /><Outlet /></>);
+  ```
+- **Conditional Rendering**
+  - Guarded JSX (`&&`): `{post.body && <p>{post.body}</p>}`
+  - Branching JSX (`?:`): `{comments ? comments.map(...) : post.topComment ? ... : ""}`
+- **List Rendering with `key` Prop**
+  ```tsx
+  {comments?.map((comment) => <CommentCard key={comment._id} nComment={comment} ... />)}
+  ```
+- **Callback & JSX Element Props**
+  ```tsx
+  <DropdownItem key="edit" startContent={<Pencil size={16} />}>Edit</DropdownItem>
+  ```
+
+### 2.3 React Hooks
+
+- **`useState`**
+  - Invocation & Initializers: primitive (`useState(false)`, `useState("")`), typed nullable (`useState<File | null>(null)`), object state (`useState<{ flage: boolean; id: string | undefined }>`), lazy expression from storage (`useState(!!localStorage.getItem("token"))`)
+  - Return Values: `[state, setState]` tuple
+  ```tsx
+  const [useTokenContext, setTokenContext] = useState(!!localStorage.getItem("token"));
+  ```
+- **`useEffect`**
+  - Mount-Only Execution (`[]` dependency array)
+    ```tsx
+    useEffect(() => {
+      getSetPosts();
+    }, []);
+    ```
+  - Dependency-Tracked Re-execution
+    ```tsx
+    useEffect(() => {
+      localStorage.getItem("token") && isValidUser();
+    }, [useTokenContext]);
+    ```
+  - Effect Cleanup Function (`return () => ...`)
+    ```tsx
+    useEffect(() => {
+      const url = URL.createObjectURL(file);
+      setPreview(url);
+      return () => { URL.revokeObjectURL(url); };
+    }, [file]);
+    ```
+    ```tsx
+    useEffect(() => {
+      return () => closeAll();
+    }, []);
+    ```
+- **`useContext`**
+  - Invocation & Return Value: reads nearest `<tokenContext.Provider>` value
+  ```tsx
+  const { user, signout } = useContext(tokenContext);
+  ```
+- **`useRef`**
+  - Invocation & DOM Ref Access: holds `HTMLInputElement | null` for hidden file input click & file list access
+  ```tsx
+  const fileInputRef = useRef<HTMLInputElement>(null);
+  fileInputRef.current?.click();
+  fileInputRef.current?.files && setFile(fileInputRef.current?.files[0]);
+  ```
+
+### 2.4 Context API
+
+- **`createContext` with Typed Default Value**
+  ```tsx
+  export const tokenContext = createContext<{
+    useTokenContext: boolean;
+    setTokenContext: Dispatch<SetStateAction<boolean>>;
+    user: User | undefined;
+    signout: () => void;
+  }>({
+    useTokenContext: false,
+    setTokenContext: () => {},
+    user: undefined,
+    signout: () => {},
+  });
+  ```
+- **Context Provider Wrapper Component** (`TokenContextProvider`)
+  ```tsx
+  return (
+    <tokenContext.Provider value={{ useTokenContext, setTokenContext, user, signout }}>
+      {children}
+    </tokenContext.Provider>
+  );
+  ```
+
+---
+
+## 3. Routing & Navigation `[USED]`
+
+> Installed Version: `react-router-dom` `7.18.6` (re-exporting `react-router` & `react-router/dom`)
+
+### 3.1 Data Router Configuration
+
+- **`createBrowserRouter`**
+  - Invocation & Route Object Array (`path`, `element`, `children`, `index`)
+  ```tsx
+  export const router = createBrowserRouter([
+    {
+      path: "/",
+      element: <ProtectedRoutes><GuestLayout /></ProtectedRoutes>,
+      children: [
+        { index: true, element: <Feeds /> },
+        { path: "/profile", element: <Profile /> },
+        { path: "/:postId", element: <PostDetails /> },
+      ],
+    },
+    {
+      path: "/auth",
+      element: <GuestRoutes><LogLayout /></GuestRoutes>,
+      children: [
+        { path: "signin", element: <Signin /> },
+        { path: "signup", element: <Signup /> },
+      ],
+    },
+  ]);
+  ```
+- **`<RouterProvider>`**
+  - Configuration: `router` prop passed in root `App.tsx`
+  ```tsx
+  <RouterProvider router={router} />
+  ```
+
+### 3.2 Nested Layouts & Route Guards
+
+- **`<Outlet />`** (renders matched child route inside `GuestLayout` and `LogLayout`)
+  ```tsx
+  <Nav />
+  <Outlet />
+  ```
+- **`<Navigate />`** (declarative redirect inside `ProtectedRoutes` and `GuestRoutes`)
+  ```tsx
+  return useTokenContext ? children : <Navigate to={"/auth/signin"} />;
+  ```
+
+### 3.3 Navigation & Route Parameters
+
+- **`<Link>`**
+  ```tsx
+  <Link to={"/auth/signup"} className="font-semibold text-primary underline">Sign Up</Link>
+  ```
+- **`<NavLink>`** (automatic `.active` class toggle + `aria-current="page"`)
+  ```tsx
+  <NavLink aria-current="page" to="/profile">Profile</NavLink>
+  ```
+- **`useNavigate`**
+  ```tsx
+  const navigate = useNavigate();
+  navigate(`/${post.id}`);
+  ```
+- **`useParams`**
+  ```tsx
+  const { postId } = useParams();
+  ```
+
+---
+
+## 4. Forms & Schema Validation `[USED]`
+
+> Installed Versions: `react-hook-form` `7.92.0`, `zod` `4.6.7`, `@hookform/resolvers` `7.0.9`
+
+### 4.1 React Hook Form (`react-hook-form`)
+
+- **`useForm` Configuration**
+  - Options: `resolver`, `defaultValues`
+  - Return Properties: `handleSubmit`, `register`, `formState: { errors }`
+  ```tsx
+  const { handleSubmit, register, formState: { errors } } = useForm({
+    defaultValues: { name: "Ammar", email: "ammar2026@gmail.com", ... },
+    resolver: zodResolver(signUpSchema),
+  });
+  ```
+- **`register(name)` Field Registration**
+  ```tsx
+  <Input {...register("email")} />
+  ```
+- **`handleSubmit(onValid)` Form Submission Handler**
+  ```tsx
+  <form onSubmit={handleSubmit(handelSighnIn)}></form>
+  ```
+- **Error State Extraction (`formState.errors`)**
   ```tsx
   isInvalid={!!errors.email?.message}
   errorMessage={errors.email?.message}
   ```
-- **Additional `formState` Flags (`isDirty`, `dirtyFields`, `touchedFields`, `isSubmitting`, `isSubmitted`, `isSubmitSuccessful`, `isValid`, `isValidating`, `submitCount`)** `[EXTENDED]`
-  ```tsx
-  const { isSubmitting, isValid } = formState
-  ```
 
-### 6.4 Imperative & Controlled APIs
+### 4.2 Zod Schema Validation (`zod` v4)
 
-- **`Controller` & `useController` (Controlled UI Component Integration, e.g., HeroUI `Select`)** `[RELATED]`
-  ```tsx
-  <Controller name="gender" control={control} render={({ field }) => <Select {...field} />} />
-  ```
-- **Imperative Methods (`watch`, `setValue`, `getValues`, `reset`, `resetField`, `trigger`, `setError`, `clearErrors`, `setFocus`)** `[EXTENDED]`
-  ```tsx
-  setError("root", { message: "Invalid credentials" })
-  ```
-- **Context & Dynamic Arrays (`FormProvider`, `useFormContext`, `useWatch`, `useFormState`, `useFieldArray`)** `[EXTENDED]`
-
-### 6.5 `@hookform/resolvers/zod` (`7.0.9`)
-
-- **`zodResolver(schema, schemaOptions?, resolverOptions?)`** `[USED]`
+- **`zod.object(shape)`**
   ```ts
-  import { zodResolver } from "@hookform/resolvers/zod"
-  resolver: zodResolver(signInSchema)
+  export const signInSchema = zod.object({
+    email: zod.string()...,
+    password: zod.string()...,
+  });
   ```
-- **Supports Zod v3 & Zod v4 Schemas (`Zod3Type` / `Zod4Type`)** `[CONTEXT]`
-- **Resolver Options (`{ mode: "sync" | "async", raw?: boolean }`)** `[EXTENDED]`
-- **Other Official Resolvers (`yup`, `joi`, `valibot`, `superstruct`, `arktype`, `standard-schema`)** `[EXTENDED]`
-
----
-
-## 7. Zod (`4.6.7`)
-
-### 7.1 Package Version Context (`zod@4.6.7`)
-
-- **Default Entry (`zod` -> Zod v4 Classic API)** `[USED]`
+- **String Validators & Constraints**
+  - `zod.string()`
+  - `.nonempty(message)` (active in Zod v4 classic schemas)
+  - `.min(length, message)`
+  - `.max(length, message)`
+  - `.regex(pattern, message)`
   ```ts
-  import * as zod from "zod"
+  zod.string().nonempty("Name is required").min(3, "...").max(50, "...").regex(/^[a-zA-Z\s]+$/, "...")
   ```
-- **Zod v4 Subpath Exports (`zod/v4`, `zod/v4/mini`, `zod/v3`, `zod/v4/core`, `zod/locales`)** `[EXTENDED]`
-
-### 7.2 Schema Primitives & String Validations
-
-- **`zod.object(shape)`** `[USED]`
+- **Field-Level `.refine(predicate, options)`**
   ```ts
-  zod.object({ email: zod.string(), password: zod.string() })
+  zod.string().nonempty("Date of birth is required").refine((date) => isAtLeast18(date), {
+    message: "You must be at least 18 years old",
+  })
   ```
-- **`zod.string()` & Chained Checks** `[USED]`
-  - `.nonempty(msg)` `[USED]` (alias for `.min(1, msg)`)
-  - `.min(len, msg)` `[USED]`
-  - `.max(len, msg)` `[USED]`
-  - `.regex(pattern, msg)` `[USED]`
-- **String Transforms & Validators (`.trim()`, `.toLowerCase()`, `.toUpperCase()`, `.startsWith()`, `.endsWith()`, `.includes()`, `.length()`)** `[EXTENDED]`
-- **Zod v4 Top-Level Format Schemas (`z.email()`, `z.url()`, `z.uuid()`, `z.iso.date()`, `z.iso.datetime()`)** `[EXTENDED]`
-  ```ts
-  const emailSchema = zod.email("Please enter a valid email address")
-  ```
-  - Note: In Zod v4, `z.string().email()` is deprecated in favor of `z.email()` `[CONTEXT]`
-
-### 7.3 Other Schema Types & Combinators
-
-- **Primitives (`zod.number()`, `zod.boolean()`, `zod.bigint()`, `zod.date()`, `zod.literal()`, `zod.undefined()`, `zod.null()`, `zod.unknown()`, `zod.never()`)** `[EXTENDED]`
-- **Enums (`zod.enum(["male", "female"])`)** `[RELATED]`
-  ```ts
-  gender: zod.enum(["male", "female"])
-  ```
-- **Collections (`zod.array()`, `zod.tuple()`, `zod.record()`, `zod.set()`, `zod.map()`)** `[EXTENDED]`
-- **Modifiers (`.optional()`, `.nullable()`, `.nullish()`, `.default()`, `.readonly()`)** `[EXTENDED]`
-- **Unions & Intersections (`zod.union()`, `zod.discriminatedUnion()`, `zod.intersection()`)** `[EXTENDED]`
-- **Object Methods (`.pick()`, `.omit()`, `.partial()`, `.required()`, `.extend()`, `.strictObject()`, `.looseObject()`)** `[EXTENDED]`
-- **Coercion (`zod.coerce.string()`, `zod.coerce.number()`, `zod.coerce.date()`, `zod.coerce.boolean()`)** `[EXTENDED]`
-
-### 7.4 Refinements, Parsing & Type Inference
-
-- **Field & Object `.refine(predicate, params)`** `[USED]`
+- **Object-Level Cross-Field `.refine(predicate, options)`**
+  - Options: `message`, `path` (targets specific field error)
   ```ts
   .refine((data) => data.password === data.rePassword, {
     message: "Passwords do not match",
     path: ["rePassword"],
   })
   ```
-- **`.superRefine(fn)` / `.check(fn)` (Zod v4 Low-Level Custom Issues)** `[EXTENDED]`
-- **`.transform(fn)` & `.pipe(targetSchema)`** `[EXTENDED]`
-- **Parsing Methods (`.parse()`, `.safeParse()`, `.parseAsync()`, `.safeParseAsync()`)** `[EXTENDED]`
+- **Static Type Inference (`zod.infer`)**
   ```ts
-  const result = signInSchema.safeParse(input)
-  if (!result.success) { console.log(result.error.issues) }
-  ```
-- **Zod v4 Error Formatting (`zod.treeifyError(err)`, `zod.prettifyError(err)`, `zod.flattenError(err)`)** `[EXTENDED]`
-- **JSON Schema Interop in Zod v4 (`zod.toJSONSchema(schema)`, `zod.fromJSONSchema(json)`)** `[EXTENDED]`
-- **Static Type Extraction (`zod.infer<T>`, `zod.input<T>`, `zod.output<T>`)** `[USED]` / `[EXTENDED]`
-  ```ts
-  type SignInData = zod.infer<typeof signInSchema>
+  type SignInData = zod.infer<typeof signInSchema>;
   ```
 
----
+### 4.3 Hookform Resolver (`@hookform/resolvers/zod`)
 
-## 8. Axios (`1.21.1`) & HTTP / REST Fundamentals
-
-### 8.1 Axios Requests & Methods
-
-- **`axios.post(url, data?, config?)`** `[USED]`
+- **`zodResolver(schema)`**
   ```ts
-  axios.post("https://route-posts.routemisr.com/users/signin", data)
-  ```
-- **HTTP Convenience Methods (`axios.get`, `axios.put`, `axios.patch`, `axios.delete`, `axios.head`, `axios.options`)** `[EXTENDED]`
-- **Generic Request (`axios(config)` / `axios.request(config)`)** `[EXTENDED]`
-  ```ts
-  axios.request({ method: "POST", url: "/users/signin", data })
+  resolver: zodResolver(signInSchema)
   ```
 
-### 8.2 Instances & Configuration
+### 4.4 Controlled State Forms (Non-RHF)
 
-- **Custom Instance (`axios.create(config)`)** `[EXTENDED]`
-  ```ts
-  const api = axios.create({
-    baseURL: "https://route-posts.routemisr.com",
-    timeout: 10000,
-    headers: { "Content-Type": "application/json" },
-  })
-  ```
-- **Request Config (`AxiosRequestConfig`: `url`, `method`, `baseURL`, `headers`, `params`, `data`, `timeout`, `withCredentials`, `signal`, `responseType`, `onUploadProgress`)** `[EXTENDED]`
-- **Global Defaults (`axios.defaults.baseURL`, `axios.defaults.headers.common`)** `[EXTENDED]`
-
-### 8.3 Response & Error Structure
-
-- **Resolved Response (`AxiosResponse<T>`)** `[USED]`
-  ```ts
-  .then((re) => { re.data.message; re.data.data.token })
-  ```
-  - Properties: `data`, `status`, `statusText`, `headers`, `config`, `request` `[EXTENDED]`
-- **Error Handling (`AxiosError` & `.catch()`)** `[USED]`
-  ```ts
-  .catch((re) => { re.response.data.message })
-  ```
-  - Guarded Access & `axios.isAxiosError(err)` `[RELATED]`
-  ```ts
-  .catch((err) => {
-    const msg = axios.isAxiosError(err) ? err.response?.data?.message : "Network error"
-  })
-  ```
-  - Error Properties: `err.response`, `err.request`, `err.message`, `err.code`, `err.status` `[EXTENDED]`
-
-### 8.4 Interceptors & Request Cancellation
-
-- **Request & Response Interceptors (`axios.interceptors.request.use`, `axios.interceptors.response.use`, `.eject()`)** `[EXTENDED]`
-  ```ts
-  api.interceptors.request.use((config) => {
-    const token = localStorage.getItem("token")
-    if (token) config.headers.Authorization = `Bearer ${token}`
-    return config
-  })
-  ```
-- **Cancellation via `AbortController`** `[EXTENDED]`
-  ```ts
-  const controller = new AbortController()
-  axios.get("/posts", { signal: controller.signal })
-  controller.abort()
-  ```
-
-### 8.5 HTTP, REST & Auth Fundamentals
-
-- **HTTP Methods (`GET`, `POST`, `PUT`, `PATCH`, `DELETE`, `OPTIONS`)** `[CONTEXT]`
-- **HTTP Status Codes (`2xx` Success, `3xx` Redirect, `400` Bad Request, `401` Unauthorized, `403` Forbidden, `404` Not Found, `409` Conflict, `422` Unprocessable Content, `5xx` Server Error)** `[CONTEXT]`
-- **Content Negotiation & Headers (`Content-Type: application/json`, `Accept`, `Authorization`)** `[CONTEXT]`
-- **Token-Based Authentication (`Bearer` / JWT stored in `localStorage`)** `[INFERRED]`
-- **CORS (Cross-Origin Resource Sharing & Preflight `OPTIONS`)** `[CONTEXT]`
-
----
-
-## 9. HeroUI (`@heroui/react` `2.8.10`) & Framer Motion (`14.14.0`)
-
-### 9.1 Setup, Providers & Theme Plugin
-
-- **`heroui()` Tailwind Plugin (`src/hero.ts`)** `[USED]`
-  ```ts
-  import { heroui } from "@heroui/react"
-  export default heroui()
-  ```
-- **`<HeroUIProvider>` (Root Context, Routing & Locale Config)** `[USED]`
+- **Controlled Inputs via `useState` + `onValueChange`** (`PostComposer`, `CommentComposer`, `Profile` security form)
   ```tsx
-  <HeroUIProvider navigate={navigate} useHref={useHref}>
-  ```
-- **`<ToastProvider>` & Toast Queue API** `[USED]`
-  ```tsx
-  <ToastProvider placement="top-center" />
-  ```
-  - `addToast({ title, description, color, timeout, variant })` `[USED]`
-  - `closeAll()` `[USED]`
-  - `closeToast(key)`, `useToast()`, `getToastQueue()` `[EXTENDED]`
-
-### 9.2 Components Used in Project
-
-- **`Navbar`, `NavbarBrand`, `NavbarContent`, `NavbarItem`** `[USED]`
-  ```tsx
-  <Navbar>
-    <NavbarBrand><p>Circle</p></NavbarBrand>
-    <NavbarContent justify="center">
-      <NavbarItem isActive><Link to="/">Feeds</Link></NavbarItem>
-    </NavbarContent>
-  </Navbar>
-  ```
-  - Related Navbar Components: `NavbarMenu`, `NavbarMenuToggle`, `NavbarMenuItem` `[EXTENDED]`
-- **`Input`** `[USED]`
-  - Props Used: `label`, `placeholder`, `type`, `isRequired`, `isInvalid`, `errorMessage`, `validationBehavior="aria"`, `variant="bordered"`, `labelPlacement="outside-top"`, `classNames={{ label, inputWrapper, input }}`
-  - Related Props: `value`, `defaultValue`, `onValueChange`, `startContent`, `endContent`, `isClearable`, `isDisabled`, `isReadOnly`, `size`, `radius`, `color` `[EXTENDED]`
-- **`Select` & `SelectItem`** `[USED]`
-  - Props Used: `label`, `placeholder`, `isRequired`, `isInvalid`, `errorMessage`, `validationBehavior="aria"`, `variant="bordered"`, `labelPlacement="outside-top"`, `classNames={{ label, trigger, value }}`
-  - Related Props: `selectedKeys`, `defaultSelectedKeys`, `onSelectionChange`, `selectionMode="single" | "multiple"`, `items` `[EXTENDED]`
-- **`Button`** `[USED]`
-  - Props Used: `isLoading`, `type="submit"`, `variant="flat"`, `color="danger"`, `onPress`, `className`
-  - React Aria `onPress` vs DOM `onClick` (Unified Pointer/Keyboard Accessibility) `[CONTEXT]`
-  - Related Props: `isDisabled`, `isIconOnly`, `startContent`, `endContent`, `spinner`, `disableRipple` `[EXTENDED]`
-
-### 9.3 Slot Styling & Underlying Architecture
-
-- **Slot-Based `classNames` Override Pattern (`tailwind-variants`)** `[USED]`
-  ```tsx
-  classNames={{ label: "font-semibold", inputWrapper: "rounded-[8px] px-4 py-3" }}
-  ```
-- **React Aria Integration (`@react-aria/*`, `validationBehavior="aria" | "native"`)** `[USED]` / `[CONTEXT]`
-- **Extended HeroUI Component Catalog (`Form`, `Card`, `Modal`, `Drawer`, `Dropdown`, `Avatar`, `User`, `Tabs`, `Table`, `Pagination`, `Skeleton`, `Spinner`, `Chip`, `Badge`, `Tooltip`, `Popover`, `DatePicker`, `Switch`, `Checkbox`, `RadioGroup`)** `[EXTENDED]`
-
-### 9.4 Framer Motion (`14.14.0` — Installed Dependency)
-
-- **Installed Package Role (HeroUI Transition Dependency)** `[INFERRED]`
-- **Core Motion Primitives (`motion.div`, `AnimatePresence`, `initial`, `animate`, `exit`, `transition`, `variants`, `MotionConfig`)** `[EXTENDED]`
-  ```tsx
-  <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} />
+  <Textarea value={content} onValueChange={setContent} />
   ```
 
 ---
 
-## 10. Tailwind CSS v4 (`4.3.5`) & CSS3
+## 5. HTTP & Networking `[USED]`
 
-### 10.1 Tailwind CSS v4 CSS-First Configuration (`src/index.css`)
+> Installed Version: `axios` `1.21.1`
 
-- **`@import "tailwindcss"`** `[USED]`
-- **`@plugin './hero.ts'` (JS Plugin Loading)** `[USED]`
-- **`@source '../node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}'` (Content Scanning)** `[USED]`
-- **`@custom-variant dark (&:is(.dark *))` (Class-Based Dark Mode)** `[USED]`
-- **`@theme` Design Tokens (`--color-primary: #3971FF`)** `[USED]`
-  - Generates `bg-primary`, `text-primary`, `border-primary` automatically `[CONTEXT]`
-- **Additional v4 Directives (`@utility`, `@variant`, `@layer`, `@reference`)** `[EXTENDED]`
+### 5.1 Request Methods
 
-### 10.2 Utility Categories & Patterns Used
+- **`axios.get<T>(url, config)`**
+  ```ts
+  const postsRes = await axios.get<PostsApiResponse>(this.domain + "/posts", {
+    headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+  });
+  ```
+- **`axios.post(url, data, config?)`** (JSON body & `FormData` body)
+  ```ts
+  axios.post("https://route-posts.routemisr.com/users/signin", data);
+  axios.post(this.domain + "/posts", formData, { headers: { Authorization: ... } });
+  ```
+- **`axios.put(url, data, config)`**
+  ```ts
+  axios.put(this.domain + "/posts/" + postId, formData, { headers: { Authorization: ... } });
+  ```
+- **`axios.patch(url, data, config)`**
+  ```ts
+  axios.patch(this.domain + "/users/change-password", { password, newPassword }, {
+    headers: {
+      Authorization: `Bearer ${localStorage.getItem("token")}`,
+      "Content-Type": "application/json",
+    },
+  });
+  ```
+- **`axios.delete(url, config)`**
+  ```ts
+  await axios.delete(this.domain + "/posts/" + postId, {
+    headers: { Authorization: `Bearer ${localStorage.getItem("token")}` },
+  });
+  ```
 
-- **Layout & Positioning (`grid`, `grid-cols-2`, `flex`, `flex-col`, `flex-wrap`, `relative`, `absolute`, `inset-0`, `z-2`, `min-h-dvh`, `min-h-0`)** `[USED]`
-- **Alignment & Spacing (`items-center`, `justify-center`, `gap-4`, `gap-6`, `mb-2`, `mb-4`, `mb-8`, `px-4`, `py-3`, `py-3.5`)** `[USED]`
-- **Sizing (`w-full`, `w-80`, `h-full`, `h-20`, `max-w-120`, `max-w-none`, `w-[110%]`)** `[USED]`
-  - Numeric Spacing Multiplier (`max-w-120` -> `30rem` in Tailwind v4) `[CONTEXT]`
-- **Typography (`text-6xl`, `text-xl`, `text-lg`, `text-[32px]`, `text-[36px]`, `font-bold`, `font-semibold`, `underline`)** `[USED]`
-- **Colors & Opacity (`bg-primary`, `bg-white`, `text-white`, `text-primary`, `text-gray-600`, `opacity-30`)** `[USED]`
-- **Borders & Shapes (`rounded-lg`, `rounded-[8px]`, `rounded-tr-[80px]`, `rounded-bl-[80px]`, `overflow-hidden`)** `[USED]`
-- **Transforms & Media (`-translate-x-1/2`, `left-1/2`, `top-0`, `object-cover`)** `[USED]`
-- **Responsive Prefixes (`hidden sm:flex`)** `[USED]`
-- **Interactive & State Variants (`hover:`, `focus:`, `focus-visible:`, `disabled:`, `dark:`, `group-hover:`, `data-[*]:`)** `[EXTENDED]`
+### 5.2 Request Configuration & Payloads
 
-### 10.3 CSS3 Fundamentals
+- **Bearer Authorization Header**
+  ```ts
+  headers: { Authorization: `Bearer ${localStorage.getItem("token")}` }
+  ```
+- **Custom `token` Header** (`TokenContextProvider.isValidUser`)
+  ```ts
+  headers: { token: localStorage.getItem("token") }
+  ```
+- **Explicit JSON Content-Type Header** (`PostServices.changePassword`)
+  ```ts
+  "Content-Type": "application/json"
+  ```
+- **Binary `blob` Response Type** (`urlToFIle.ts`)
+  ```ts
+  await axios.get<Blob>(url, { responseType: "blob" });
+  ```
+- **`FormData` Multipart Payloads** (`PostServices.createPost`, `updatePost`, `createComment`, `updateComment`)
+  ```ts
+  const formData = new FormData();
+  text && formData.append("body", text);
+  file && formData.append("image", file);
+  ```
 
-- **CSS Custom Properties (`--color-primary`, `var(--color-primary)`)** `[USED]` / `[CONTEXT]`
-- **CSS Grid & Flexbox** `[USED]`
-- **Stacking Context & `z-index`** `[USED]`
-- **Dynamic Viewport Units (`dvh`)** `[USED]`
-- **Specificity, Cascade & `@layer`** `[CONTEXT]`
+### 5.3 Response & Error Handling
+
+- **Typed Response Data Extraction**
+  ```ts
+  return postsRes.data;
+  const user: User = res.data.data.user;
+  ```
+- **HTTP Status Inspection (`error.response.status`)**
+  ```ts
+  if (error.response && error.response.status == 401) {
+    localStorage.removeItem("token");
+    setTokenContext(false);
+  }
+  ```
+- **Backend & Network Error Messages**
+  ```ts
+  re.response.data.message;
+  error.message;
+  ```
+
+### 5.4 Consumed Backend Endpoints (`https://route-posts.routemisr.com`)
+
+- `POST /users/signin` — authenticate user, returns token & message (`Signin.tsx`)
+- `POST /users/signup` — register account (`Signup.tsx`)
+- `GET /users/profile-data` — validate token & fetch `User` profile (`tokenContext.tsx`)
+- `PATCH /users/change-password` — update password (`postService.ts`)
+- `GET /posts` — list feed posts (`postService.ts`)
+- `GET /users/:userId/posts` — list posts for user (`postService.ts`)
+- `GET /posts/:postId` — fetch single post (`postService.ts`)
+- `POST /posts` — create post with text/image `FormData` (`postService.ts`)
+- `PUT /posts/:postId` — update post (`postService.ts`)
+- `DELETE /posts/:postId` — delete post (`postService.ts`)
+- `GET /posts/:postId/comments` — list post comments (`postService.ts`)
+- `POST /posts/:postId/comments` — create comment `FormData` (`postService.ts`)
+- `PUT /posts/:postId/comments/:commentId` — update comment (`postService.ts`)
+- `DELETE /posts/:postId/comments/:commentId` — delete comment (`postService.ts`)
 
 ---
 
-## 11. Browser APIs & Web Platform Fundamentals
+## 6. UI Component Library & Icons `[USED]`
 
-### 11.1 Web Storage API
+> Installed Versions: `@heroui/react` `2.8.10`, `lucide-react` `1.88.0`
+> Dependency Note: `framer-motion` `14.14.0` is installed in `package.json` as HeroUI's runtime animation dependency with zero direct imports in `src/`.
 
-- **`localStorage.setItem(key, value)`** `[USED]`
+### 6.1 HeroUI Providers & Theme Plugin
+
+- **`HeroUIProvider`** (root application wrapper in `App.tsx`)
+- **`ToastProvider`** (`placement="top-center"` in `App.tsx`)
+- **`heroui()` Tailwind Plugin** (`src/hero.ts`)
   ```ts
-  localStorage.setItem("token", re.data.data.token)
+  import { heroui } from "@heroui/react";
+  export default heroui();
   ```
-- **`localStorage.getItem(key)`** `[USED]`
-  ```ts
-  localStorage.getItem("token")
-  ```
-- **`localStorage.removeItem(key)`** `[USED]`
-  ```ts
-  localStorage.removeItem("token")
-  ```
-- **Related Storage APIs (`localStorage.clear()`, `localStorage.key()`, `sessionStorage`, `StorageEvent` cross-tab sync)** `[EXTENDED]`
-- **Security Considerations (XSS Exposure of JWT in `localStorage` vs `HttpOnly` Cookies)** `[CONTEXT]`
 
-### 11.2 DOM API & HTML5
+### 6.2 HeroUI Imperative Toast API
 
-- **`document.getElementById("root")`** `[USED]`
-- **HTML5 Document Skeleton (`index.html`)** `[USED]`
-  - `<!doctype html>`, `<html lang="en">`, `<meta charset="UTF-8">`, `<meta name="viewport" content="width=device-width, initial-scale=1.0">`, `<script type="module" src="/src/main.tsx">`
-- **Semantic & Form Elements (`<section>`, `<form>`, `<input type="date">`, `aria-current="page"`)** `[USED]`
-- **History API (`window.history.pushState`, `popstate` — Underlying `createBrowserRouter`)** `[CONTEXT]`
-- **Fetch API (`fetch()`, `Request`, `Response`, `Headers`)** `[EXTENDED]`
+- **`addToast`**
+  - Options: `title`, `description`, `color` (`"success"`, `"danger"`)
+  ```ts
+  addToast({ title: "success", description: re.data.message, color: "success" });
+  ```
+- **`closeAll`** (dismisses active toasts on mount cleanup or before request)
+  ```ts
+  return () => closeAll();
+  ```
+
+### 6.3 HeroUI Components & Props
+
+- **Navigation Bar**: `Navbar`, `NavbarBrand`, `NavbarContent` (`justify="center"` | `"end"`, `as="div"`), `NavbarItem`
+- **Card & Divider**: `Card`, `CardHeader`, `CardBody`, `CardFooter`, `Divider`
+- **Avatar**: `Avatar` (`src`, `name`, `size="sm"` | `"md"`, `isBordered`, `as="button"`, `color="secondary"`, `className`)
+- **Button**: `Button` (`variant="light"` | `"solid"`, `color="primary"` | `"danger"` | `"default"`, `size="sm"`, `radius="lg"` | `"full"`, `isIconOnly`, `isLoading`, `isDisabled`, `startContent`, `onPress`, `type="submit"`, `aria-label`, `aria-pressed`)
+- **Input**: `Input` (`label`, `labelPlacement="outside"` | `"outside-top"`, `placeholder`, `type`, `variant="bordered"`, `isRequired`, `isInvalid`, `errorMessage`, `validationBehavior="aria"`, `value`, `onValueChange`, `classNames`)
+- **Textarea**: `Textarea` (`value`, `onValueChange`, `placeholder`, `minRows`, `maxRows`, `variant="flat"` | `"bordered"`, `isDisabled`, `classNames`)
+- **Select**: `Select` & `SelectItem` (`key`, `label`, `placeholder`, `isRequired`, `isInvalid`, `errorMessage`, `validationBehavior="aria"`, `variant="bordered"`, `labelPlacement="outside-top"`, `classNames`)
+- **Dropdown**: `Dropdown` (`placement="bottom-end"`), `DropdownTrigger`, `DropdownMenu` (`aria-label`, `variant="flat"`, `onAction`), `DropdownItem` (`key`, `color="danger"`, `startContent`, `onPress`)
+- **Slot Styling (`classNames` Prop)**
+  ```tsx
+  classNames={{
+    base: "flex-1",
+    inputWrapper: "bg-gray-50 border-gray-200 hover:border-primary focus-within:border-primary shadow-none",
+    input: "text-sm",
+  }}
+  ```
+
+### 6.4 Lucide React Icons (`lucide-react`)
+
+- **Used Icon Components**: `Bookmark`, `CalendarClock`, `CalendarDays`, `Camera`, `FileText`, `Globe`, `Heart`, `ImagePlus`, `LockKeyhole`, `Mail`, `MessageCircle`, `MoreHorizontal`, `Pencil`, `Send`, `Share2`, `ShieldCheck`, `Trash2`, `UserRound`, `Users`, `X`
+- **Icon Props**: `size`, `className`, `fill`
+  ```tsx
+  <Heart size={19} fill={isLiked ? "currentColor" : "none"} />
+  ```
 
 ---
 
-## 12. Build Tooling, Configuration & Linting
+## 7. Styling & Tailwind CSS v4 `[USED]`
 
-### 12.1 Vite (`8.3.8`) & `@vitejs/plugin-react` (`6.1.2`)
+> Installed Versions: `tailwindcss` `4.3.5`, `@tailwindcss/vite` `4.3.5`
 
-- **`defineConfig` (`vite.config.ts`)** `[USED]`
-  ```ts
-  export default defineConfig({ plugins: [react(), tailwindcss()] })
+### 7.1 CSS-First Directives (`src/index.css`)
+
+- **Tailwind Entry Import**
+  ```css
+  @import "tailwindcss";
   ```
-- **NPM Scripts (`vite`, `tsc -b && vite build`, `eslint .`, `vite preview`)** `[USED]`
-- **Static Asset Imports (`import Backgruond from "../assets/Backgruond img.png"`)** `[USED]`
-- **`vite/client` Type Ambient (`tsconfig.app.json`)** `[USED]`
-- **Environment Variables (`import.meta.env.VITE_*`), Path Aliases (`resolve.alias`), Dev Proxy (`server.proxy`)** `[EXTENDED]`
-- **Rolldown / Oxc Integration in Vite 8 & `@vitejs/plugin-react` 6** `[CONTEXT]`
+- **Plugin Loading (`@plugin`)**
+  ```css
+  @plugin './hero.ts';
+  ```
+- **External Class Scanning (`@source`)**
+  ```css
+  @source '../node_modules/@heroui/theme/dist/**/*.{js,ts,jsx,tsx}';
+  ```
+- **Custom Dark Variant (`@custom-variant`)**
+  ```css
+  @custom-variant dark (&:is(.dark *));
+  ```
+- **Theme Token Definition (`@theme`)**
+  ```css
+  @theme {
+    --color-primary: #3971FF;
+  }
+  ```
+- **Component Layer & `@apply`** (styles React Router active `<NavLink>`)
+  ```css
+  @layer components {
+    .active {
+      @apply text-primary font-bold bg-gray-200 border-1 border-primary;
+    }
+  }
+  ```
+- **Side-Effect Empty CSS Entry** (`src/App.css`, imported in `src/App.tsx`)
 
-### 12.2 ESLint (`10.15.0`) Flat Config (`eslint.config.js`)
+### 7.2 Utility Patterns Used in JSX
 
-- **`defineConfig` & `globalIgnores(["dist"])` (`eslint/config`)** `[USED]`
-- **Recommended Presets** `[USED]`
-  - `js.configs.recommended` (`@eslint/js`)
-  - `tseslint.configs.recommended` (`typescript-eslint`)
-  - `reactHooks.configs.flat.recommended` (`eslint-plugin-react-hooks`)
-  - `reactRefresh.configs.vite` (`eslint-plugin-react-refresh`)
-- **`globals.browser`** `[USED]`
-- **Type-Aware Lint Presets (`tseslint.configs.recommendedTypeChecked`, `strictTypeChecked`)** `[EXTENDED]`
+- **CSS Grid & Arbitrary Track Templates**
+  ```tsx
+  <div className="grid grid-cols-1 items-start gap-6 lg:grid-cols-[minmax(0,1fr)_340px]">
+  ```
+- **Flexbox & Overflow Containment (`min-w-0`, `flex-1`, `shrink-0`)**
+  ```tsx
+  <div className="flex min-w-0 items-center gap-3">
+  ```
+- **Positioning & Z-Index Stacking** (`relative`, `absolute`, `inset-0`, `z-2`, `-translate-x-1/2`, `left-1/2`)
+- **Viewport & Numeric Spacing/Sizing Scales** (`min-h-dvh`, `min-h-screen`, `max-w-7xl`, `max-w-3xl`, `max-w-120`, `max-h-137.5`, `-mt-12`)
+- **Theme Color & Opacity Modifiers** (`bg-primary`, `text-primary`, `bg-primary/10`, `hover:bg-primary/90`, `bg-gray-50/50`, `bg-blue-50/60`)
+- **Linear Gradient & Asymmetric Border Radii**
+  ```tsx
+  <div className="bg-linear-to-r from-blue-500 via-primary to-indigo-500" />
+  <div className="rounded-tr-[80px] rounded-bl-[80px]" />
+  ```
+- **Typography & Wrapping Utilities** (`whitespace-pre-wrap`, `wrap-anywhere`, `wrap-break-word`, `truncate`, `capitalize`)
+- **Responsive & State Variants** (`sm:`, `lg:`, `hover:`, `focus-within:`)
 
 ---
 
-## 13. Software Architecture & Design Principles
+## 8. Browser & Web Platform APIs + HTML5 `[USED]`
 
-### 13.1 Project Architectural Patterns
+### 8.1 Web Storage API
 
-- **Feature-Role Directory Separation** `[USED]`
-  - `routes/` -> `protectedRoutes/` -> `layouts/` -> `pages/` -> `components/` + `schemas/` + `helpers/`
-- **Layout Wrapper Pattern (`GuestLayout`, `LogLayout` + `<Outlet />`)** `[USED]`
-- **Higher-Order Route Guard Pattern (`ProtectedRoutes`, `GuestRoutes` Wrapping Layouts)** `[USED]`
-- **Schema-First Form Pipeline (Single Source of Truth: Zod Schema -> `zod.infer` Type + `zodResolver` Validation)** `[USED]`
-- **Unidirectional Data Flow & Component Composition** `[USED]`
+- **`localStorage` Token Persistence** (`getItem`, `setItem`, `removeItem`)
+  ```ts
+  localStorage.setItem("token", re.data.data.token);
+  localStorage.getItem("token");
+  localStorage.removeItem("token");
+  ```
 
-### 13.2 Supporting Design & Engineering Principles
+### 8.2 File, Binary & Object URL APIs
 
-- **Separation of Concerns (Validation in `schemas/`, Date Logic in `helpers/`, Routing in `routes/`)** `[USED]`
-- **Single Responsibility Principle (SRP)** `[CONTEXT]`
-- **Fail-Fast Client Validation Before Network Request** `[USED]`
-- **Service Layer Abstraction (Extracting `axios.create` + Auth Endpoints Out of Page Components)** `[EXTENDED]`
-- **Auth State Reactivity (Replacing Synchronous `localStorage` Reads with React Context / Reactive Store)** `[EXTENDED]`
-- **SPA Routing Fallback (Server Rewrite of Unknown Paths to `index.html`)** `[CONTEXT]`
+- **`FormData`** (`new FormData()`, `.append(name, value)`)
+- **`Blob` & `File`**
+  ```ts
+  return new File([blob], filename, { type: blob.type });
+  ```
+- **`URL.createObjectURL` & `URL.revokeObjectURL`**
+  ```ts
+  const url = URL.createObjectURL(file);
+  URL.revokeObjectURL(url);
+  ```
+- **`HTMLInputElement.files`** (`fileInputRef.current?.files[0]`)
+
+### 8.3 DOM, Date & Diagnostics APIs
+
+- **`document.getElementById`** (`document.getElementById("root")!`)
+- **`Date` API** (`new Date()`, `.getFullYear()`, `.getMonth()`, `.getDate()`, `.toLocaleString("en-EG")`)
+- **Global Diagnostics & Alerts** (`console.log`, `console.error`, `window.alert`)
+
+### 8.4 HTML5 & Accessibility
+
+- **Document Shell (`index.html`)**: `<!doctype html>`, `<html lang="en">`, `<meta charset="UTF-8" />`, `<meta name="viewport" ... />`, `<link rel="icon" type="image/svg+xml" href="/favicon.svg" />`, `<script type="module" src="/src/main.tsx">`
+- **Semantic Elements in JSX**: `<section>`, `<main>`, `<aside>`, `<form>`, `<label>`, `<input type="file" accept="image/*" hidden>`, `<img loading="lazy">`, `<h1>`–`<h4>`
+- **ARIA Attributes**: `aria-label`, `aria-current="page"`, `aria-pressed`
+
+---
+
+## 9. Build, Tooling & Static Analysis `[USED]`
+
+> Installed Versions: `vite` `8.3.8`, `@vitejs/plugin-react` `6.1.2`, `typescript` `6.0.3`, `eslint` `10.15.0`
+
+### 9.1 Vite Configuration (`vite.config.ts`) & NPM Scripts
+
+- **`defineConfig` & Plugins**
+  ```ts
+  export default defineConfig({
+    plugins: [react(), tailwindcss()],
+  });
+  ```
+- **NPM Scripts (`package.json`)**: `dev` (`vite`), `build` (`tsc -b && vite build`), `lint` (`eslint .`), `preview` (`vite preview`)
+
+### 9.2 TypeScript Configuration (`tsconfig.json`, `tsconfig.app.json`, `tsconfig.node.json`)
+
+- **Project References** (`tsconfig.json` -> `tsconfig.app.json`, `tsconfig.node.json`)
+- **Module & Bundler Options**: `tsBuildInfoFile`, `include`, `target: "es2023"`, `lib: ["ES2023", "DOM"]`, `module: "esnext"` (app) / `"nodenext"` (node), `moduleResolution: "bundler"`, `allowImportingTsExtensions`, `verbatimModuleSyntax`, `moduleDetection: "force"`, `noEmit`, `jsx: "react-jsx"`, `allowArbitraryExtensions`, `skipLibCheck`, `types: ["vite/client"]` / `["node"]`
+- **Compiler Checks**: `noUnusedLocals`, `noUnusedParameters`, `erasableSyntaxOnly`, `noFallthroughCasesInSwitch`
+
+### 9.3 ESLint Flat Config (`eslint.config.js`)
+
+- **`defineConfig` & `globalIgnores`** (`eslint/config`)
+  ```js
+  export default defineConfig([
+    globalIgnores(["dist"]),
+    {
+      files: ["**/*.{ts,tsx}"],
+      extends: [
+        js.configs.recommended,
+        tseslint.configs.recommended,
+        reactHooks.configs.flat.recommended,
+        reactRefresh.configs.vite,
+      ],
+      languageOptions: { globals: globals.browser },
+    },
+  ]);
+  ```
+
+---
+
+## 10. Architectural & Design Patterns `[USED]`
+
+- **Feature-Layered Directory Architecture**: `pages/`, `components/`, `layouts/`, `protectedRoutes/`, `routes/`, `contexts/`, `services/`, `schemas/`, `interfaces/`, `helpers/`, `assets/`
+- **Layout Wrapper Pattern**: `GuestLayout` (`Nav` + `Outlet`) and `LogLayout` (split auth branding shell + `Outlet`)
+- **Route Guard Pattern**: `ProtectedRoutes` and `GuestRoutes` conditionally render `children` or `<Navigate>` based on `tokenContext`
+- **Context Provider Pattern**: `TokenContextProvider` centralizes `useTokenContext` boolean, `user` profile state, token verification, and `signout`
+- **Service Layer Singleton Pattern**: `PostServices` class instantiated once as `PostService` in `src/services/postService.ts`
+- **Dual-Mode Create/Edit Composer Pattern**:
+  - `PostComposer` switches between create and edit via optional `theLastPreview`, `theLastText`, `onClose`, and injected `createPost` callback
+  - `CommentComposer` switches between create and edit via optional `lastText`, `onClose`, and injected `onSubmit` callback
+- **Lifting State & Refresh Callback Pattern**: `Feeds`, `PostDetails`, and `Profile` pass `getSetPosts` / `getSetComments` / `onPostCreated` callbacks down to `PostCard`, `PostComposer`, and `CommentComposer`
+- **Declarative Schema-First Validation**: `signinSchema.ts` and `signupSchema.ts` isolate validation rules and static type inference (`zod.infer`) from UI form components
+- **Object URL Lifecycle Cleanup**: `PostComposer` pairs `URL.createObjectURL(file)` with `URL.revokeObjectURL(url)` in a `useEffect` cleanup
+
+---
+
+## 11. Cross-Technology Integration Mechanisms `[USED]`
+
+- **React Hook Form + Zod + HeroUI** (`Signin.tsx`, `Signup.tsx`)
+  - `zodResolver(schema)` connects Zod validation to `useForm`
+  - `{...register("field")}` binds HeroUI `<Input>` / `<Select>` with `validationBehavior="aria"`, `isInvalid`, and `errorMessage`
+- **React Router + Token Context Guards** (`routes.tsx`, `ProtectedRoutes.tsx`, `GuestRoutes.tsx`)
+  - Layout route elements are wrapped in guard components consuming `useContext(tokenContext)`
+- **React Router `<NavLink>` + Tailwind CSS `@layer components`** (`Nav.tsx`, `index.css`)
+  - `<NavLink>` active class `.active` receives `@apply text-primary font-bold bg-gray-200 border-1 border-primary`
+- **Vite + Tailwind CSS v4 + HeroUI** (`vite.config.ts`, `index.css`, `hero.ts`)
+  - `@tailwindcss/vite` compiles `index.css`, evaluating `@plugin './hero.ts'` (`heroui()`) and scanning `@heroui/theme/dist` via `@source`
+- **HeroUI `ToastProvider` + Axios / Auth Lifecycle** (`App.tsx`, `tokenContext.tsx`, `Signin.tsx`, `Signup.tsx`)
+  - Root `<ToastProvider placement="top-center" />` renders notifications triggered imperatively by `addToast` and dismissed by `closeAll`
+- **Axios + `localStorage` + `TokenContextProvider` Lifecycle** (`Signin.tsx`, `tokenContext.tsx`, `postService.ts`)
+  - `Signin` saves token to `localStorage` and calls `setTokenContext(true)` -> triggers `useEffect` in `TokenContextProvider` -> calls `/users/profile-data` -> populates `user` or clears token on `401`; `PostService` reads `localStorage.getItem("token")` per request
+- **Hidden `<input type="file">` + `useRef` + Object URL + `FormData` + Axios** (`PostComposer.tsx`, `postService.ts`)
+  - Button `onPress` triggers `fileInputRef.current?.click()` -> `onChange` stores `File` -> `useEffect` creates preview URL -> submit appends `File` to `FormData` -> `axios.post`/`axios.put` sends multipart payload

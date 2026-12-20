@@ -22,7 +22,6 @@ import { useNavigate } from "react-router-dom";
 import PostComposer from "../components/PostComposer";
 import { toEgDate } from "../helpers/date";
 
-
 export default function Profile() {
   const [currentPassword, setCurrentPassword] = useState("");
   const [newPassword, setNewPassword] = useState("");
@@ -39,8 +38,10 @@ export default function Profile() {
   const { user } = useContext(tokenContext);
 
   async function getSetUserPosts() {
-    const res = await PostService.geUsertPosts(profile!._id);
-    setPostsRes(res);
+    if (profile) {
+      const res = await PostService.geUsertPosts(profile._id);
+      setPostsRes(res);
+    }
   }
 
   async function handleChangePassword() {

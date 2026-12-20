@@ -1,59 +1,71 @@
-# Project City Overview — `circle`
+# Circle — Technical City Overview
+
+> Scope: Level 1 Direct Project Usage (`[USED]`)
 
 ```text
-circle (React + TypeScript + Vite SPA)
+Circle (React SPA)
 │
-├── Language & Core Standards
-│   ├── TypeScript (~6.0.3) & ES2023
-│   ├── ES Modules & JSX (react-jsx)
-│   ├── Regular Expressions (Validation Patterns)
-│   └── JavaScript Date API
+├── Languages & Type System
+│   ├── TypeScript (~6.0.3)
+│   ├── JavaScript (ES2023 / ES Modules)
+│   ├── Regular Expressions
+│   ├── HTML5
+│   └── CSS3
 │
-├── UI Framework (React 19.3.1 + React DOM 19.3.1)
-│   ├── Component Model (Function Components, Props, JSX, StrictMode)
-│   ├── Hooks (useState, useEffect, Extended Hooks)
-│   └── Root Mounting (createRoot)
+├── UI Framework & State
+│   ├── React (19.3.1)
+│   ├── React DOM (19.3.1)
+│   └── React Context API
 │
-├── Routing & Navigation (React Router DOM 7.18.6)
-│   ├── Data Router (createBrowserRouter, RouterProvider)
-│   ├── Nested Layouts (LogLayout, GuestLayout, Outlet)
-│   ├── Route Guards (ProtectedRoutes, GuestRoutes, Navigate)
-│   └── Imperative & Declarative Navigation (useNavigate, Link)
+├── Routing & Navigation
+│   └── React Router DOM (7.18.6)
+│       ├── Browser Data Router
+│       ├── Nested Layout Routes
+│       └── Protected & Guest Route Guards
 │
-├── Form Management & Schema Validation
-│   ├── React Hook Form (7.92.0) — useForm, register, handleSubmit, formState
-│   ├── Hook Form Resolvers (7.0.9) — zodResolver
-│   └── Zod (4.6.7) — Schemas, Refinements, Type Inference
+├── Forms & Validation
+│   ├── React Hook Form (7.92.0)
+│   ├── Zod (4.6.7)
+│   └── Hookform Resolvers (7.0.9)
 │
-├── HTTP & Networking
-│   ├── Axios (1.21.1) — POST Auth Requests, Promise Chains
-│   └── HTTP / REST / JSON & Token Auth [INFERRED]
+├── HTTP & Data Services
+│   ├── Axios (1.21.1)
+│   ├── PostService Singleton
+│   └── Route Posts REST API (External Backend)
 │
-├── UI System & Styling
-│   ├── HeroUI (@heroui/react 2.8.10) — Providers, Toast, Navbar, Inputs, Select, Button
-│   ├── Framer Motion (14.14.0) [INSTALLED / PEER]
-│   └── Tailwind CSS v4 (4.3.5) + @tailwindcss/vite — @theme, @plugin, @source, Utilities
+├── UI Design System & Styling
+│   ├── HeroUI (@heroui/react 2.8.10)
+│   ├── Lucide React (1.88.0)
+│   ├── Tailwind CSS v4 (4.3.5)
+│   └── Framer Motion (14.14.0 — HeroUI Peer Dependency)
 │
-├── Browser & Web Platform
-│   ├── Web Storage API (localStorage token persistence)
-│   ├── DOM API & HTML5 (index.html, semantic tags, date input)
-│   └── Web Security & CORS [CONTEXT]
+├── Browser & Web Platform APIs
+│   ├── Web Storage API (localStorage)
+│   ├── FormData, File & Blob APIs
+│   ├── Object URL API
+│   └── DOM & Date APIs
 │
-├── Build Tooling & Code Quality
-│   ├── Vite (8.3.8) + @vitejs/plugin-react
-│   ├── TypeScript Project References (tsconfig.app.json, tsconfig.node.json)
-│   └── ESLint 10 Flat Config (typescript-eslint, react-hooks, react-refresh)
+├── Build Tooling & Static Analysis
+│   ├── Vite (8.3.8) & @vitejs/plugin-react (6.1.2)
+│   ├── @tailwindcss/vite (4.3.5)
+│   ├── TypeScript Project References
+│   └── ESLint (10.15.0 Flat Config)
 │
-└── Architectural Areas
-    ├── Feature Folders (pages, layouts, components, routes, protectedRoutes, schemas, helpers)
-    ├── Schema-Driven Form Pipeline (Zod -> zodResolver -> React Hook Form -> HeroUI -> Axios)
-    └── Token-Based Route Protection (localStorage -> ProtectedRoutes / GuestRoutes -> Navigate)
+├── Architectural & Design Patterns
+│   ├── Component-Based UI Hierarchy
+│   ├── Layout Wrapper Pattern (GuestLayout, LogLayout)
+│   ├── Route Guard Pattern (ProtectedRoutes, GuestRoutes)
+│   ├── Context Provider Pattern (TokenContextProvider)
+│   ├── Service Layer Singleton (PostServices)
+│   ├── Create/Edit Dual-Mode Composers
+│   └── Schema-Driven Form Validation
+│
+└── Primary Technology Integrations
+    ├── React Hook Form + Zod + HeroUI Inputs
+    ├── React Router + Token Context Guards
+    ├── React Router NavLink + Tailwind @layer Active Style
+    ├── Vite + Tailwind CSS v4 + HeroUI Theme Plugin
+    ├── HeroUI ToastProvider + Auth & Context Error Flows
+    ├── Axios + localStorage Token + TokenContext Lifecycle
+    └── Hidden File Input + Object URL + FormData + Axios
 ```
-
-## Primary Technology Relationships
-
-- **TypeScript + React + Vite**: Typed JSX compilation (`react-jsx`) bundled via `@vitejs/plugin-react`
-- **React Router DOM -> Layouts -> Pages**: `createBrowserRouter` composes route guards (`ProtectedRoutes`, `GuestRoutes`) around layouts (`GuestLayout`, `LogLayout`) and `Outlet` views (`Feeds`, `Profile`, `Signin`, `Signup`)
-- **Zod -> `@hookform/resolvers` -> React Hook Form -> HeroUI**: Validation schemas (`signInSchema`, `signUpSchema`) drive `useForm` via `zodResolver`, binding `register`, `isInvalid`, and `errorMessage` to HeroUI `Input` and `Select`
-- **React Hook Form -> Axios -> HeroUI Toast -> Web Storage -> Router**: Validated submission triggers `axios.post`, renders feedback via `addToast`, persists `token` in `localStorage`, and redirects via `useNavigate`
-- **Tailwind CSS v4 -> HeroUI**: `@plugin './hero.ts'` and `@source` integrate HeroUI theme tokens with `@theme` custom properties (`--color-primary`)

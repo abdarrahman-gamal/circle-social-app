@@ -92,6 +92,7 @@ class PostServices {
     );
     return res.data;
   }
+
   async updatePost(
     postId: string,
     text?: string,
@@ -110,6 +111,7 @@ class PostServices {
     });
     return res.data;
   }
+
   async deletePost(postId: string) {
     await axios.delete(this.domain + "/posts/" + postId, {
       headers: {
