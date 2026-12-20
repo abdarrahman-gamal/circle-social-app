@@ -277,7 +277,7 @@ export default function Profile() {
                         key={post.id}
                         post={post}
                         onCommentClick={() => {
-                          navigate(`/${post.id}`);
+                          navigate(`/post/${post.id}`);
                         }}
                         getSetPosts={getSetUserPosts}
                         onEdit={() => {

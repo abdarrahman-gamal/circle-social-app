@@ -27,7 +27,7 @@ export default function Feeds() {
       {usePostsRes?.data.posts.map((post: Post) => {
         return usePostsEdit.flage === true && post._id === usePostsEdit.id ? 
         <PostComposer key={post.id} createPost={(text: string, file: File | null)=>{return PostService.updatePost.bind(PostService)(post._id,text,file)}} user={user} onPostCreated={() => { setPostsEdit({ flage: false, id: undefined }); getSetPosts() }} theLastPreview={post?.image} theLastText={post?.body} onClose={()=>{setPostsEdit({ flage: false, id: undefined })}}/> :
-          <PostCard hightClass="max-h-137.5" key={post.id} post={post} onCommentClick={() => { navigate(`/${post.id}`) }} getSetPosts={getSetPosts} onEdit={() => { setPostsEdit({ flage: true , id:post._id}) }} onDelete={()=>{PostService.deletePost.bind(PostService)(post._id); getSetPosts()}}/>
+          <PostCard hightClass="max-h-137.5" key={post.id} post={post} onCommentClick={() => { navigate(`/post/${post.id}`) }} getSetPosts={getSetPosts} onEdit={() => { setPostsEdit({ flage: true , id:post._id}) }} onDelete={()=>{PostService.deletePost.bind(PostService)(post._id); getSetPosts()}}/>
       })}
     </div>
   )

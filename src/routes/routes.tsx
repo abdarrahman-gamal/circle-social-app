@@ -9,6 +9,7 @@ import Profile from "../pages/Profile";
 import GuestLayout from "../layouts/GuestLayout";
 import GuestRoutes from "../protectedRoutes/GuestRoutes";
 import PostDetails from "../pages/PostDetails";
+import NotFound from "../pages/NotFound";
 
 // export const router = createBrowserRouter([
 export const router = createHashRouter([
@@ -22,7 +23,7 @@ export const router = createHashRouter([
     children: [
       { index: true, element: <Feeds /> },
       { path: "/profile", element: <Profile /> },
-      { path: "/:postId", element: <PostDetails /> },
+      { path: "/post/:postId", element: <PostDetails /> },
     ],
   },
   {
@@ -36,5 +37,9 @@ export const router = createHashRouter([
       { path: "signin", element: <Signin /> },
       { path: "signup", element: <Signup /> },
     ],
+  },
+  {
+    path: "*",
+    element: <NotFound />,
   },
 ]);
