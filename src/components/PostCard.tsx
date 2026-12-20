@@ -43,7 +43,7 @@ export default function PostCard({
   function handleBookmark() {}
   function handleLike() {}
   const { user } = useContext(tokenContext);
-  const [editComment, setEditComment] = useState(false);
+  const [editComment, setEditComment] = useState({ flag: false, id: "" });
 
   const editFlag: boolean = user?._id === post.user._id;
 
@@ -180,8 +180,9 @@ export default function PostCard({
         />
         {comments ? (
           comments?.map((comment) =>
-            editComment ? (
-              <CommentComposer
+            (editComment.flag && editComment.id == comment._id) ? (
+              
+              <CommentComposer key={comment._id}
                 user={user}
                 onSubmit={async (postId, content) => {
                   const res = await PostService.updateComment(
@@ -189,7 +190,7 @@ export default function PostCard({
                     comment._id,
                     content,
                   );
-                  setEditComment(false);
+                  setEditComment({ flag: false, id: "" });
                   return res;
                 }}
                 postId={post._id}
@@ -197,7 +198,7 @@ export default function PostCard({
                 getSetComments={getSetComments}
                 lastText={comment.content}
                 onClose={() => {
-                  setEditComment(false);
+                  setEditComment({ flag: false, id: "" });
                 }}
               />
             ) : (
@@ -210,14 +211,15 @@ export default function PostCard({
                   await getSetPosts();
                 }}
                 onEdit={() => {
-                  setEditComment(true);
+                  setEditComment({ flag: true, id: comment._id });
+                  console.log("this is" , editComment)
                 }}
                 mine={comment.commentCreator._id === user?._id}
               />
             ),
           )
         ) : post.topComment ? (
-          editComment ? (
+          (editComment.flag && editComment.id === post.topComment._id) ? (
             <CommentComposer
               user={user}
               onSubmit={async (postId, content) => {
@@ -226,7 +228,7 @@ export default function PostCard({
                   post.topComment!._id,
                   content,
                 );
-                setEditComment(false);
+                setEditComment({ flag: false, id: "" });
                 return res;
               }}
               postId={post._id}
@@ -234,7 +236,7 @@ export default function PostCard({
               getSetComments={getSetComments}
               lastText={post.topComment.content}
               onClose={() => {
-                setEditComment(false);
+                setEditComment({ flag: false, id: "" });
               }}
             />
           ) : (
@@ -249,7 +251,7 @@ export default function PostCard({
                 await getSetPosts();
               }}
               onEdit={() => {
-                setEditComment(true);
+                setEditComment({ flag: true, id: post.topComment!._id });
               }}
               mine={post.topComment.commentCreator._id === user?._id}
             />
