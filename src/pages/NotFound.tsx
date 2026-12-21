@@ -1,4 +1,3 @@
-
 import { Button, Card, CardBody } from "@heroui/react";
 import { ArrowLeft, Home, SearchX } from "lucide-react";
 import { useNavigate } from "react-router-dom";
@@ -24,10 +23,8 @@ export default function NotFound() {
       >
         <CardBody className="p-0">
           <div className="grid grid-cols-1 md:grid-cols-2">
-
             {/* Illustration */}
-            <section className="relative flex min-h-[300px] items-center justify-center overflow-hidden bg-blue-50/70 p-8 dark:bg-blue-950/20 md:min-h-[480px]">
-
+            <section className="relative flex min-h-75 items-center justify-center overflow-hidden bg-blue-50/70 p-8 dark:bg-blue-950/20 md:min-h-120">
               <div
                 aria-hidden="true"
                 className="absolute h-64 w-64 rounded-full border border-blue-200/70 dark:border-blue-900"
@@ -59,7 +56,6 @@ export default function NotFound() {
 
             {/* Content */}
             <section className="flex flex-col items-start justify-center p-8 sm:p-12 lg:p-16">
-
               {/* Brand */}
               <div className="mb-8 flex items-center gap-2">
                 <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-primary text-white">
@@ -70,9 +66,7 @@ export default function NotFound() {
                   Circle<span className="text-primary">.</span>
                 </span>
 
-                <span className="mr-1 text-xs text-slate-400">
-                  SOCIAL APP
-                </span>
+                <span className="mr-1 text-xs text-slate-400">SOCIAL APP</span>
               </div>
 
               {/* Error badge */}
@@ -82,15 +76,12 @@ export default function NotFound() {
 
               <h1 className="mb-5 text-3xl font-extrabold leading-tight tracking-tight sm:text-4xl">
                 يبدو أنك وصلت إلى
-                <span className="mt-2 block text-primary">
-                  مكان غير موجود!
-                </span>
+                <span className="mt-2 block text-primary">مكان غير موجود!</span>
               </h1>
 
               <p className="mb-9 max-w-md text-sm leading-8 text-slate-500 dark:text-slate-400 sm:text-base">
-                عذرًا، الصفحة التي تبحث عنها غير متاحة.
-                ربما تم نقل الرابط أو حذفه أو أنك أدخلت
-                عنوانًا غير صحيح.
+                عذرًا، الصفحة التي تبحث عنها غير متاحة. ربما تم نقل الرابط أو
+                حذفه أو أنك أدخلت عنوانًا غير صحيح.
               </p>
 
               {/* HeroUI Button */}
