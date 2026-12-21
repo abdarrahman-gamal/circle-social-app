@@ -7,7 +7,7 @@ A production-structured React and TypeScript social networking web application f
 ## Visual Preview
 
 
-| Preview |
+| click on Preview to see the app 👇 |
 |---|
 | ![Auth Preview](./docs/preview.gif) |
 |---|
